@@ -27,5 +27,7 @@ updates:
     schedule:
       interval: "weekly"
     ignore:
+      - dependency-name: "ruff"
+      - dependency-name: "ty"
       # Dependabot should not update Home Assistant as that should match the homeassistant key in hacs.json
       - dependency-name: "homeassistant"
