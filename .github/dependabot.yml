@@ -14,6 +14,10 @@ updates:
     registries: "*"
     schedule:
       interval: "weekly"
+    # a release must be 3 days old first, so a broken or hostile release can be withdrawn;
+    # the cooldown applies only to version updates, security updates come at once
+    cooldown:
+      default-days: 3
     groups:
       actions:
         patterns: ["*"]
@@ -22,10 +26,14 @@ updates:
     registries: "*"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
   - package-ecosystem: uv
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
     ignore:
       - dependency-name: "ruff"
       - dependency-name: "ty"
