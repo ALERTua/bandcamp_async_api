@@ -338,7 +338,7 @@ class BandcampParsers:
         """Parse a story entry from the fan dash feed response."""
         return FeedStory(
             story_type=data.get("story_type", ""),
-            fan_id=data["fan_id"],
+            fan_id=data.get("fan_id", 0),
             item_id=data["item_id"],
             item_type=data.get("item_type", ""),
             tralbum_id=data.get("tralbum_id", data["item_id"]),
