@@ -1078,6 +1078,18 @@ class TestBandcampParsers:
         assert story.is_purchasable is False
         assert story.also_collected_count == 0
 
+    def test_parse_feed_story_missing_fan_id(self, parsers):
+        """Test that a story without fan_id gets 0 instead of a KeyError."""
+        data = {
+            "item_id": 456,
+            "story_type": "nr",
+        }
+
+        story = parsers.parse_feed_story(data)
+
+        assert story.fan_id == 0
+        assert story.item_id == 456
+
     def test_parse_feed_track_streaming_url_preserved(self, parsers):
         """Test that streaming_url dict structure is preserved through parsing."""
         data = {
