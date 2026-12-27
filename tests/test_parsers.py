@@ -1090,6 +1090,32 @@ class TestBandcampParsers:
         assert story.fan_id == 0
         assert story.item_id == 456
 
+    def test_parse_feed_story_missing_item_id(self, parsers):
+        """Test that a story without an item gets item_id 0 instead of a KeyError."""
+        data = {
+            "story_type": "sm",
+            "band_id": 789,
+            "band_name": "Test Artist",
+        }
+
+        story = parsers.parse_feed_story(data)
+
+        assert story.item_id == 0
+        assert story.tralbum_id == 0
+        assert story.story_type == "sm"
+        assert story.band_id == 789
+
+    def test_parse_feed_response_with_itemless_story(self, parsers, sample_feed_data):
+        """Test that a story without an item does not cost the rest of the feed."""
+        sample_feed_data["stories"]["entries"].insert(
+            0, {"story_type": "sm", "band_id": 1942662887}
+        )
+
+        feed = parsers.parse_feed_response(sample_feed_data)
+
+        assert [story.item_id for story in feed.stories] == [0, 3105067265, 4182926504]
+        assert len(feed.track_list) == 2
+
     def test_parse_feed_track_streaming_url_preserved(self, parsers):
         """Test that streaming_url dict structure is preserved through parsing."""
         data = {

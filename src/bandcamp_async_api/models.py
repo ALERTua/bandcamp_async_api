@@ -262,7 +262,7 @@ class FeedStory:
 
     story_type: str  # "nr" (new release), "np" (new purchase), "fp" (featured purchase)
     fan_id: int  # fan who triggered the story (your own ID for "nr")
-    item_id: int  # tralbum item ID
+    item_id: int  # tralbum item ID, 0 for a story without an item
     item_type: str  # "a" (album), "t" (track), "p" (package/merch)
     tralbum_id: int  # tralbum ID
     tralbum_type: str  # "a" or "t"
