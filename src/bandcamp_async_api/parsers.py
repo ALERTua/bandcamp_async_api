@@ -336,12 +336,14 @@ class BandcampParsers:
 
     def parse_feed_story(self, data: dict[str, Any]) -> FeedStory:
         """Parse a story entry from the fan dash feed response."""
+        # Some stories, such as a message from an artist, have no item.
+        item_id = data.get("item_id", 0)
         return FeedStory(
             story_type=data.get("story_type", ""),
             fan_id=data.get("fan_id", 0),
-            item_id=data["item_id"],
+            item_id=item_id,
             item_type=data.get("item_type", ""),
-            tralbum_id=data.get("tralbum_id", data["item_id"]),
+            tralbum_id=data.get("tralbum_id", item_id),
             tralbum_type=data.get("tralbum_type", ""),
             band_id=data.get("band_id", 0),
             story_date=data.get("story_date", ""),
