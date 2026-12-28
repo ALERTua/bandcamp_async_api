@@ -12,12 +12,7 @@ permissions:
 
 jobs:
   update_release_draft:
+    uses: ALERTua/ci-workflows/.github/workflows/release-draft.yml@v4.4.0
     permissions:
-      contents: write
-      pull-requests: read
-    runs-on: ubuntu-latest
-    steps:
-      - name: Update release draft
-        uses: release-drafter/release-drafter@v8
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      contents: write # the drafter writes the draft release
+      pull-requests: read # the drafter reads the merged pull requests and their labels
